@@ -129,9 +129,8 @@
     });
   }
 
-  // 6. Public Service Inquiry Modal (OMS-ready payload & validation)
-  // Set OMS_INQUIRY_ENDPOINT to your deployed OMS endpoint (e.g. "https://tdsc-oms-web.onrender.com/api/public/inquiries")
-  const OMS_INQUIRY_ENDPOINT = "";
+  // 6. Public Service Inquiry Modal (connected to live TDSC OMS Public Inquiries API)
+  const OMS_INQUIRY_ENDPOINT = "https://tdsc-oms-backend.onrender.com/api/public/inquiries";
 
   function initServiceModal() {
     const selectEl = document.getElementById("selectedService");
@@ -196,15 +195,18 @@
     formEl?.addEventListener("submit", async (event) => {
       event.preventDefault();
 
+      const firmVal = (document.getElementById("firmName")?.value || "").trim();
+      const notesVal = (document.getElementById("applicantNotes")?.value || "").trim();
+
       const payload = {
         service: (selectEl?.value || "General Service Inquiry").trim(),
         name: (document.getElementById("applicantName")?.value || "").trim(),
         phone: (document.getElementById("applicantPhone")?.value || "").trim(),
         email: (document.getElementById("applicantEmail")?.value || "").trim(),
-        firm: (document.getElementById("firmName")?.value || "").trim(),
-        notes: (document.getElementById("applicantNotes")?.value || "").trim(),
         source: "website"
       };
+      if (firmVal) payload.firm = firmVal;
+      if (notesVal) payload.notes = notesVal;
 
       const digitsOnly = payload.phone.replace(/\D/g, "");
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -214,8 +216,8 @@
         errorEl.hidden = false;
         return;
       }
-      if (digitsOnly.length < 10) {
-        errorEl.textContent = "Please enter a valid 10-digit mobile / WhatsApp number.";
+      if (digitsOnly.length < 10 || digitsOnly.length > 15) {
+        errorEl.textContent = "Please enter a valid 10 to 15 digit mobile / WhatsApp number.";
         errorEl.hidden = false;
         return;
       }
@@ -228,28 +230,27 @@
       errorEl.hidden = true;
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = "Submitting Inquiry...";
+        submitBtn.textContent = "Submitting to TDSC OMS...";
       }
 
       let refId = `INQ-${Date.now().toString().slice(-6)}`;
-      let confirmationMessage = `Thank you, ${payload.name}! Your inquiry for "${payload.service}" is ready. For immediate support, call +91 9771054375.`;
+      let confirmationMessage = `Thank you, ${payload.name}! Your inquiry for "${payload.service}" has been submitted to our Public Inquiry team. For immediate support, call +91 9771054375.`;
 
       try {
-        if (OMS_INQUIRY_ENDPOINT) {
-          const response = await fetch(OMS_INQUIRY_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          const data = await response.json().catch(() => ({}));
-          if (!response.ok) {
-            throw new Error(data.message || "Unable to submit inquiry. Please try again.");
-          }
-          if (data.inquiryId) refId = String(data.inquiryId);
-          if (data.message) confirmationMessage = data.message;
+        const response = await fetch(OMS_INQUIRY_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(data.message || data.error || "Unable to submit inquiry. Please try again.");
         }
+        const remoteId = data.inquiryId || data.id || data.inquiry?.id;
+        if (remoteId) refId = String(remoteId);
+        if (data.message) confirmationMessage = data.message;
       } catch (err) {
-        errorEl.textContent = err.message || "Submission failed. Please try again.";
+        errorEl.textContent = err.message || "Unable to reach TDSC OMS server. Please check your connection and try again.";
         errorEl.hidden = false;
         if (submitBtn) {
           submitBtn.disabled = false;

@@ -1411,6 +1411,11 @@ ul {
   color: #ffffff;
 }
 
+.footer-col .link-btn {
+  font-size: 0.92rem;
+  text-align: left;
+}
+
 .footer-contact-list li {
   display: flex;
   align-items: flex-start;
