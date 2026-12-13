@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Select DSC Product &amp; Services | TRIVENI DSC AND ETENDER SERVICE PVT. LTD.</title>
+  <link rel="icon" type="image/png" href="assets/tdsc-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Top Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html#home" class="brand-group" aria-label="Back to Triveni DSC Home">
+        <div class="logo-box" id="logoBox" title="Click to spin logo">
+          <div class="logo-3d-stage">
+            <div class="logo-3d-coin" id="logoCoin">
+              <div class="logo-face logo-face-front">
+                <img src="assets/tdsc-logo.png" alt="Triveni DSC and eTender Service Logo" />
+              </div>
+              <div class="logo-face logo-face-rim" aria-hidden="true"></div>
+              <div class="logo-face logo-face-back" aria-hidden="true">
+                <img src="assets/tdsc-logo.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">TRIVENI DSC AND ETENDER SERVICE PVT. LTD.</span>
+          <span class="brand-subtitle">eTender Services Pvt. Ltd.</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="DSC Selector Navigation">
+        <a href="index.html#home" class="nav-link">Home</a>
+        <a href="index.html#services" class="nav-link">Services</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+        <button type="button" class="btn btn-employee-nav" data-oms-portal="Employee Login">
+          Employee Login
+        </button>
+        <a href="index.html" class="btn btn-primary btn-nav">&larr; Back to Home</a>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="index.html#home" class="mobile-nav-link">Home</a>
+      <a href="index.html#services" class="mobile-nav-link">Services</a>
+      <a href="index.html#contact" class="mobile-nav-link">Contact</a>
+      <button type="button" class="btn btn-employee-nav mobile-employee-btn" data-oms-portal="Employee Login">
+        Employee Login
+      </button>
+      <a href="index.html" class="btn btn-primary mobile-auth-btn">&larr; Back to Home</a>
+    </div>
+  </header>
+
+  <main class="dsc-main">
+    <div class="container">
+      <div class="dsc-page-header">
+        <span class="modal-badge">Step 1 of 2 &bull; DSC Configuration</span>
+        <h1>Please Select Our Product &amp; Services</h1>
+        <p>Choose your DSC user type, class, certificate type, validity, token, and assisted service before proceeding to the registration form.</p>
+      </div>
+
+      <section class="glass-card dsc-selector-card" aria-label="DSC Product and Services Selector">
+        <form id="dscSelectorForm" class="dsc-selector-inner" novalidate>
+          <div class="dsc-selector-heading">
+            <span>Please Select Our Product &amp; Services</span>
+          </div>
+
+          <!-- Row 1: User Type, Class Type, Certificate Types, Validity -->
+          <div class="dsc-grid-4">
+            <div class="form-group">
+              <label for="kycUserType">User Type <span class="req">*</span></label>
+              <select id="kycUserType" name="userType" required>
+                <option value="Individual" selected>Individual</option>
+                <option value="Organization">Organization</option>
+                <option value="Foreign Individual">Foreign Individual</option>
+                <option value="DGFT">DGFT</option>
+                <option value="Document Signer">Document Signer</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="dispClass">
+              <label for="selectClassType">Class Type</label>
+              <select id="selectClassType" name="certificateClass" required>
+                <option value="Class III" selected>Class III</option>
+                <option value="Class II">Class II</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="dispCertificateType">
+              <label for="selectCertType">Certificate Types <span class="req">*</span></label>
+              <select id="selectCertType" name="certificateType" required>
+                <option value="">Select Type</option>
+                <option value="Signing">Signing</option>
+                <option value="Encryption">Encryption</option>
+                <option value="Signing & Encryption">Signing &amp; Encryption</option>
+                <option value="Document Signer">Document Signer</option>
+                <option value="eSign">eSign</option>
+                <option value="DGFT">DGFT</option>
+              </select>
+              <span class="field-error" id="errCertType"></span>
+            </div>
+
+            <div class="form-group" id="dispValidity">
+              <label for="selectValidity">Validity <span class="req">*</span></label>
+              <select id="selectValidity" name="validity" required>
+                <option value="">Select Type</option>
+                <option value="1 Year">1 Year</option>
+                <option value="2 Years">2 Years</option>
+                <option value="3 Years">3 Years</option>
+              </select>
+              <span class="field-error" id="errValidity"></span>
+            </div>
+          </div>
+
+          <!-- Row 2: Token Type, Assisted Service, Price Pill & Bifurcation -->
+          <div class="dsc-product-row" id="dispProduct">
+            <div class="form-group">
+              <label for="selectTokenType">Token Type</label>
+              <select id="selectTokenType" name="tokenType" required>
+                <option value="Not Required" selected>Not Required</option>
+                <option value="Crypto Token">Crypto Token</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="selectAssistedService">Assisted Service</label>
+              <select id="selectAssistedService" name="assistedService" required>
+                <option value="Not Required" selected>Not Required</option>
+                <option value="Mini Assisted Services">Mini Assisted Services</option>
+                <option value="Assisted Service">Assisted Service</option>
+                <option value="Pro Assisted Service">Pro Assisted Service</option>
+                <option value="Pro Plus Assisted service">Pro Plus Assisted service</option>
+              </select>
+            </div>
+
+            <div class="dsc-price-wrap">
+              <div class="dsc-price-pill dsc-selector-price" aria-live="polite">
+                Price: ₹<span id="selectorProductAmount">0</span>
+              </div>
+            </div>
+
+            <div class="dsc-bifurcation" id="dispBifurcation" hidden>
+              <table>
+                <thead>
+                  <tr>
+                    <th colspan="3">Bifurcation (including 18% Tax)</th>
+                  </tr>
+                  <tr>
+                    <th>Certificate</th>
+                    <th>Token</th>
+                    <th>Assisted</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td id="dipProductPrice">0</td>
+                    <td id="dipTokenTypePrice">0</td>
+                    <td id="dipAssistedServicePrice">0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Individual eKYC Type Radio -->
+          <div class="dsc-radio-section" id="disTypeOfDsc">
+            <span class="dsc-radio-label">Select eKYC Type:</span>
+            <label class="radio-inline">
+              <input type="radio" name="ekycRadio" id="panRadioBtn" value="PAN" />
+              <span>PAN</span>
+            </label>
+            <label class="radio-inline">
+              <input type="radio" name="ekycRadio" id="aadhaarRadioBtn" value="Aadhaar" />
+              <span>Aadhaar</span>
+            </label>
+            <span class="field-error inline-err" id="errEkycType"></span>
+          </div>
+
+          <!-- Organization / Employee User Type Radio -->
+          <div class="dsc-radio-section" id="disUserTypeOfDsc" hidden>
+            <span class="dsc-radio-label">Select User Type:</span>
+            <label class="radio-inline">
+              <input type="radio" name="orgUserRadio" id="asIdBtn" value="eKYCAuthiorizedSignatory" />
+              <span>eKYC for Authorized Signatory</span>
+            </label>
+            <label class="radio-inline">
+              <input type="radio" name="orgUserRadio" id="forEmployeeBtn" value="eKYCEmployee" />
+              <span>eKYC for Employee</span>
+            </label>
+            <span class="field-error inline-err" id="errOrgUserType"></span>
+          </div>
+
+          <p class="dsc-warning-note" id="empUserTypeNote" hidden>
+            Please change your user type if you are a Document Signer or DGFT Employee.
+          </p>
+
+          <!-- DSC Quantity (for Authorized Signatory) -->
+          <div class="dsc-qty-wrap" id="disQuantityDsc" hidden>
+            <div class="form-group">
+              <label for="dscQuantity">DSC Quantity <span class="req">*</span></label>
+              <input
+                type="text"
+                id="dscQuantity"
+                name="quantity"
+                value="1"
+                maxlength="4"
+                placeholder="DSC Quantity"
+              />
+            </div>
+          </div>
+
+          <p class="form-error dsc-form-alert" id="selectorGlobalError" hidden></p>
+
+          <div class="dsc-selector-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="selectorSubmitBtn">
+              Proceed (Next) &rarr;
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top: 0; padding-top: 0;">
+      <p class="copyright">&copy; 2024 Triveni DSC and eTender Services Private Limited. All rights reserved.</p>
+      <div class="legal-links">
+        <a href="index.html">Home</a>
+        <a href="dsc-registration.html">DSC PAN Form</a>
+        <a href="index.html#contact">Support: +91 9771054375</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+  <script src="dsc-select.js"></script>
+</body>
+</html>

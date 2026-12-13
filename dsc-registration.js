@@ -73,15 +73,57 @@
       dobEl.max = new Date().toISOString().split("T")[0];
     }
 
+    // Read URL query params passed from dsc-select.html
+    const query = new URLSearchParams(window.location.search);
+    const paramUserType = query.get("userType") || "";
+    const paramKycType = query.get("kycType") || "";
+    const paramAssisted = query.get("assistedService") || "";
+    const paramQty = Math.max(1, Number(query.get("quantity") || 1) || 1);
+    let overridePrice = query.get("productAmount") ? Number(query.get("productAmount")) : null;
+
+    function selectOrAddOption(selectEl, val) {
+      if (!selectEl || !val) return;
+      const exists = Array.from(selectEl.options).some((o) => o.value === val);
+      if (!exists) {
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = val;
+        selectEl.appendChild(opt);
+      }
+      selectEl.value = val;
+    }
+
+    selectOrAddOption(classEl, query.get("certificateClass"));
+    selectOrAddOption(tokenEl, query.get("tokenType"));
+    selectOrAddOption(typeEl, query.get("certificateType"));
+    selectOrAddOption(validityEl, query.get("validity"));
+
+    const bannerEl = document.getElementById("dscSelectionBanner");
+    const bannerSummaryEl = document.getElementById("dscSelectionSummary");
+    if (bannerEl && bannerSummaryEl && (paramUserType || paramKycType)) {
+      const parts = [];
+      if (paramUserType) parts.push(`User: ${paramUserType}`);
+      if (paramKycType) parts.push(`eKYC: ${paramKycType}`);
+      if (paramAssisted && paramAssisted !== "Not Required") parts.push(`Assisted: ${paramAssisted}`);
+      if (paramQty > 1) parts.push(`Qty: ${paramQty}`);
+      bannerSummaryEl.textContent = parts.join(" • ");
+      bannerEl.hidden = false;
+    }
+
     // Dynamic Price Calculator
-    function updatePrice() {
+    function updatePrice(fromUserChange = false) {
+      if (fromUserChange) overridePrice = null;
+      if (overridePrice !== null && !Number.isNaN(overridePrice) && overridePrice > 0) {
+        if (priceEl) priceEl.textContent = String(overridePrice);
+        return overridePrice;
+      }
       const getExtra = (sel) => Number(sel?.selectedOptions?.[0]?.dataset.extra || 0);
-      const total = Math.max(499, BASE_PRICE + getExtra(tokenEl) + getExtra(typeEl) + getExtra(validityEl));
+      const total = Math.max(499, BASE_PRICE + getExtra(tokenEl) + getExtra(typeEl) + getExtra(validityEl)) * paramQty;
       if (priceEl) priceEl.textContent = String(total);
       return total;
     }
-    [tokenEl, typeEl, validityEl].forEach((sel) => sel?.addEventListener("change", updatePrice));
-    updatePrice();
+    [classEl, tokenEl, typeEl, validityEl].forEach((sel) => sel?.addEventListener("change", () => updatePrice(true)));
+    updatePrice(false);
 
     // Auto-sanitize inputs & sync eKYC ID
     panNameEl?.addEventListener("input", () => {
@@ -282,7 +324,9 @@
 
       const notesSummary = [
         `[DSC PAN Application]`,
+        paramUserType ? `User Type: ${paramUserType} | eKYC: ${paramKycType || "PAN"} | Qty: ${paramQty}` : "",
         `Plan: ${details.certificateClass}, ${details.certificateType}, ${details.validity}, Token: ${details.tokenType} (Rs.${details.price})`,
+        paramAssisted && paramAssisted !== "Not Required" ? `Assisted Service: ${paramAssisted}` : "",
         `PAN: ${details.pan} | Gender: ${details.gender} | DOB: ${details.dob}`,
         `eKYC ID: ${details.ekycId}`,
         `Address: ${details.address}, ${details.city}, ${details.state} - ${details.pincode}`,

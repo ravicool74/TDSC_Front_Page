@@ -82,6 +82,11 @@
       </div>
 
       <section class="glass-card dsc-form-card" aria-label="DSC PAN Based Form">
+        <div class="dsc-selection-banner" id="dscSelectionBanner" hidden>
+          <span id="dscSelectionSummary"></span>
+          <a href="dsc-select.html" class="dsc-change-link">&larr; Change Product / Service</a>
+        </div>
+
         <form id="dscPanForm" class="dsc-form" novalidate>
           <!-- Certificate Configuration -->
           <div class="dsc-section-block">
@@ -97,6 +102,7 @@
                 <label for="dscClass">Certificate Class *</label>
                 <select id="dscClass" name="certificateClass" required>
                   <option value="Class III" selected>Class III</option>
+                  <option value="Class II">Class II</option>
                   <option value="DGFT">DGFT (Import/Export)</option>
                 </select>
               </div>
@@ -105,6 +111,7 @@
                 <label for="dscTokenType">Token Type *</label>
                 <select id="dscTokenType" name="tokenType" required>
                   <option value="Not Required" data-extra="0" selected>Not Required</option>
+                  <option value="Crypto Token" data-extra="400">Crypto Token (+₹400)</option>
                   <option value="USB Token (FIPS)" data-extra="400">USB Token (+₹400)</option>
                 </select>
               </div>
@@ -113,8 +120,13 @@
                 <label for="dscType">Certificate Types *</label>
                 <select id="dscType" name="certificateType" required>
                   <option value="Signing & Encryption" data-extra="0" selected>Signing &amp; Encryption</option>
+                  <option value="Signing" data-extra="-300">Signing (-₹300)</option>
+                  <option value="Encryption" data-extra="-300">Encryption (-₹300)</option>
                   <option value="Signing Only" data-extra="-300">Signing Only (-₹300)</option>
                   <option value="Encryption Only" data-extra="-300">Encryption Only (-₹300)</option>
+                  <option value="Document Signer" data-extra="700">Document Signer (+₹700)</option>
+                  <option value="eSign" data-extra="-600">eSign (-₹600)</option>
+                  <option value="DGFT" data-extra="500">DGFT (+₹500)</option>
                 </select>
               </div>
 
