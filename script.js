@@ -142,6 +142,16 @@
     const summaryCard = document.getElementById("inquirySummaryCard");
     const whatsappBtn = document.getElementById("inquiryWhatsappBtn");
     const titleEl = document.getElementById("serviceModalTitle");
+    const dscShortcutEl = document.getElementById("dscFormShortcut");
+
+    function updateDscShortcut(serviceName) {
+      if (!dscShortcutEl) return;
+      dscShortcutEl.hidden = serviceName !== "Digital Signature Certificates";
+    }
+
+    selectEl?.addEventListener("change", () => {
+      updateDscShortcut(selectEl.value);
+    });
 
     function renderSummary(refId, payload) {
       if (!summaryCard) return;
@@ -180,6 +190,7 @@
         if (formEl && successBox && errorEl) {
           formEl.reset();
           if (selectEl) selectEl.value = serviceName;
+          updateDscShortcut(serviceName);
           formEl.hidden = false;
           successBox.hidden = true;
           errorEl.hidden = true;

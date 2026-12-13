@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSC PAN Based Registration | TRIVENI DSC AND ETENDER SERVICE PVT. LTD.</title>
+  <link rel="icon" type="image/png" href="assets/tdsc-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fixed Top Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html#home" class="brand-group" aria-label="Back to Triveni DSC Home">
+        <div class="logo-box" id="logoBox" title="Click to spin logo">
+          <div class="logo-3d-stage">
+            <div class="logo-3d-coin" id="logoCoin">
+              <div class="logo-face logo-face-front">
+                <img src="assets/tdsc-logo.png" alt="Triveni DSC and eTender Service Logo" />
+              </div>
+              <div class="logo-face logo-face-rim" aria-hidden="true"></div>
+              <div class="logo-face logo-face-back" aria-hidden="true">
+                <img src="assets/tdsc-logo.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">TRIVENI DSC AND ETENDER SERVICE PVT. LTD.</span>
+          <span class="brand-subtitle">eTender Services Pvt. Ltd.</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="DSC Page Navigation">
+        <a href="index.html#home" class="nav-link">Home</a>
+        <a href="index.html#services" class="nav-link">Services</a>
+        <a href="index.html#contact" class="nav-link">Contact</a>
+        <button type="button" class="btn btn-employee-nav" data-oms-portal="Employee Login">
+          Employee Login
+        </button>
+        <a href="index.html" class="btn btn-primary btn-nav">&larr; Back to Home</a>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobileMenuBtn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="index.html#home" class="mobile-nav-link">Home</a>
+      <a href="index.html#services" class="mobile-nav-link">Services</a>
+      <a href="index.html#contact" class="mobile-nav-link">Contact</a>
+      <button type="button" class="btn btn-employee-nav mobile-employee-btn" data-oms-portal="Employee Login">
+        Employee Login
+      </button>
+      <a href="index.html" class="btn btn-primary mobile-auth-btn">&larr; Back to Home</a>
+    </div>
+  </header>
+
+  <main class="dsc-main">
+    <div class="container">
+      <div class="dsc-page-header">
+        <span class="modal-badge">PAN Based eKYC Application</span>
+        <h1>DSC PAN Based Registration</h1>
+        <p>Complete your Class III Digital Signature Certificate application and submit directly to our TDSC processing team.</p>
+      </div>
+
+      <section class="glass-card dsc-form-card" aria-label="DSC PAN Based Form">
+        <form id="dscPanForm" class="dsc-form" novalidate>
+          <!-- Certificate Configuration -->
+          <div class="dsc-section-block">
+            <div class="dsc-block-head">
+              <h2>1. Certificate Configuration</h2>
+              <div class="dsc-price-pill" aria-live="polite">
+                Price: ₹<span id="dscPriceAmount">1779</span>
+              </div>
+            </div>
+
+            <div class="dsc-grid-2">
+              <div class="form-group">
+                <label for="dscClass">Certificate Class *</label>
+                <select id="dscClass" name="certificateClass" required>
+                  <option value="Class III" selected>Class III</option>
+                  <option value="DGFT">DGFT (Import/Export)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="dscTokenType">Token Type *</label>
+                <select id="dscTokenType" name="tokenType" required>
+                  <option value="Not Required" data-extra="0" selected>Not Required</option>
+                  <option value="USB Token (FIPS)" data-extra="400">USB Token (+₹400)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="dscType">Certificate Types *</label>
+                <select id="dscType" name="certificateType" required>
+                  <option value="Signing & Encryption" data-extra="0" selected>Signing &amp; Encryption</option>
+                  <option value="Signing Only" data-extra="-300">Signing Only (-₹300)</option>
+                  <option value="Encryption Only" data-extra="-300">Encryption Only (-₹300)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="dscValidity">Certificate Validity *</label>
+                <select id="dscValidity" name="validity" required>
+                  <option value="1 Year" data-extra="-400">1 Year</option>
+                  <option value="2 Years" data-extra="0" selected>2 Years</option>
+                  <option value="3 Years" data-extra="600">3 Years</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <hr class="dsc-divider" />
+
+          <!-- Applicant PAN Details -->
+          <div class="dsc-section-block">
+            <h2>2. Applicant Details (As per PAN)</h2>
+            <div class="dsc-grid-3">
+              <div class="form-group">
+                <label for="dscPanName">Name as per PAN *</label>
+                <input
+                  type="text"
+                  id="dscPanName"
+                  name="personName"
+                  placeholder="Name as per PAN"
+                  autocomplete="name"
+                  maxlength="100"
+                  required
+                />
+                <span class="field-error" id="errPanName"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="dscGender">Gender *</label>
+                <select id="dscGender" name="gender" required>
+                  <option value="">Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+                <span class="field-error" id="errGender"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="dscDob">Date of Birth * <span class="muted-hint">(18+ Years)</span></label>
+                <input
+                  type="date"
+                  id="dscDob"
+                  name="birthDate"
+                  min="1900-01-01"
+                  required
+                />
+                <span class="field-error" id="errDob"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="dscPanNumber">PAN No <span class="muted-hint">(Individual)</span> *</label>
+                <input
+                  type="text"
+                  id="dscPanNumber"
+                  name="panNumber"
+                  placeholder="ABCDE1234F"
+                  maxlength="10"
+                  style="text-transform: uppercase"
+                  required
+                />
+                <span class="field-error" id="errPanNumber"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="dscEmail">Email ID *</label>
+                <input
+                  type="email"
+                  id="dscEmail"
+                  name="email"
+                  placeholder="Email Address"
+                  maxlength="64"
+                  required
+                />
+                <span class="field-error" id="errEmail"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="dscMobile">Mobile No *</label>
+                <input
+                  type="tel"
+                  id="dscMobile"
+                  name="mobile"
+                  placeholder="10-digit Mobile Number"
+                  maxlength="10"
+                  required
+                />
+                <span class="field-error" id="errMobile"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="dscEkycId">eKYC ID *</label>
+                <input
+                  type="text"
+                  id="dscEkycId"
+                  name="ekycId"
+                  placeholder="[PanNumber]@pan.tdsc"
+                  readonly
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="dscEkycPin">eKYC PIN * <span class="muted-hint">(6 digits)</span></label>
+                <div class="pin-input-wrap">
+                  <input
+                    type="password"
+                    id="dscEkycPin"
+                    name="ekycPin"
+                    placeholder="e.g. 123456"
+                    maxlength="6"
+                    autocomplete="new-password"
+                    required
+                  />
+                  <button
+                    type="button"
+                    class="pin-toggle-btn"
+                    id="togglePinBtn"
+                    aria-label="Show or hide eKYC PIN"
+                  >
+                    Show
+                  </button>
+                </div>
+                <span class="field-error" id="errPin"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="dscBpCode">BP Code</label>
+                <input
+                  type="text"
+                  id="dscBpCode"
+                  name="bpCode"
+                  placeholder="Reference code (e.g. PRO30385)"
+                  maxlength="12"
+                  style="text-transform: uppercase"
+                />
+                <div class="bp-radio-row">
+                  <span>Is BP Code Available?</span>
+                  <label class="radio-inline"><input type="radio" name="bpChoice" value="yes" checked /> Yes</label>
+                  <label class="radio-inline"><input type="radio" name="bpChoice" value="no" /> No</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="dsc-divider" />
+
+          <!-- Address Details -->
+          <div class="dsc-section-block">
+            <h2>3. Address Details</h2>
+            <div class="form-group">
+              <label for="dscAddress">Full Address * <span class="muted-hint">(minimum 20 characters)</span></label>
+              <textarea
+                id="dscAddress"
+                name="address"
+                rows="3"
+                placeholder="House/Flat No, Street, Landmark, Locality..."
+                required
+              ></textarea>
+              <span class="field-error" id="errAddress"></span>
+            </div>
+
+            <div class="dsc-grid-3 dsc-mt-sm">
+              <div class="form-group">
+                <label for="dscPincode">Pincode *</label>
+                <input
+                  type="text"
+                  id="dscPincode"
+                  name="pincode"
+                  placeholder="6-digit Pincode"
+                  maxlength="6"
+                  required
+                />
+                <span class="field-error" id="errPincode"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="dscCity">City / District *</label>
+                <input
+                  type="text"
+                  id="dscCity"
+                  name="city"
+                  placeholder="City Name"
+                  required
+                />
+                <span class="field-error" id="errCity"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="dscState">State *</label>
+                <input
+                  type="text"
+                  id="dscState"
+                  name="state"
+                  placeholder="State"
+                  required
+                />
+                <span class="field-error" id="errState"></span>
+              </div>
+            </div>
+          </div>
+
+          <hr class="dsc-divider" />
+
+          <!-- Document & Photo Uploads -->
+          <div class="dsc-section-block">
+            <h2>4. Supporting Documents &amp; Photo</h2>
+            <p class="dsc-note">
+              <strong>Note:</strong> Supported proof formats are PDF, JPEG, JPG, PNG (Proofs &lt; 5 MB; Photo &lt; 2 MB). Files are validated locally for preview; our verification team will collect originals via secure link/WhatsApp if needed.
+            </p>
+
+            <div class="dsc-grid-2">
+              <div class="form-group">
+                <label for="dscIdProof">ID Proof (PAN Card / Govt ID) *</label>
+                <input type="file" id="dscIdProof" accept=".pdf,image/jpeg,image/jpg,image/png" required />
+                <span class="file-meta" id="metaIdProof">No file selected</span>
+                <span class="field-error" id="errIdProof"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="dscAddressProof">Address Proof (Aadhaar / DL / Passport / Utility Bill) *</label>
+                <input type="file" id="dscAddressProof" accept=".pdf,image/jpeg,image/jpg,image/png" required />
+                <span class="file-meta" id="metaAddressProof">No file selected</span>
+                <span class="field-error" id="errAddressProof"></span>
+              </div>
+            </div>
+
+            <div class="dsc-grid-2 dsc-mt-sm">
+              <div class="form-group">
+                <label for="dscPhotoInput">Upload Photo (jpg, jpeg, png) *</label>
+                <div class="dsc-dropzone" id="dscDropzone">
+                  <input type="file" id="dscPhotoInput" accept="image/jpeg,image/jpg,image/png" required />
+                  <div class="dsc-drop-placeholder" id="dscDropPlaceholder">
+                    <strong>Drag &amp; Drop Photo</strong>
+                    <span>or click to browse (max 2 MB)</span>
+                  </div>
+                  <img id="dscPhotoPreview" alt="Applicant Photo Preview" hidden />
+                </div>
+                <span class="field-error" id="errPhoto"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="dscRemark">Remark <span class="muted-hint">(Optional)</span></label>
+                <textarea
+                  id="dscRemark"
+                  name="remark"
+                  rows="5"
+                  placeholder="Any special instruction or preferred callback time..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-error dsc-form-alert" id="dscGlobalError" hidden></p>
+
+          <div class="dsc-submit-row">
+            <button type="submit" class="btn btn-primary btn-lg dsc-submit-btn" id="dscSubmitBtn">
+              Proceed &amp; Submit DSC Application
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmation Receipt View -->
+        <div id="dscReceiptView" class="dsc-receipt-view" hidden>
+          <div class="success-icon">&#10003;</div>
+          <h2>DSC Application Submitted!</h2>
+          <p id="dscReceiptMessage"></p>
+          <div class="inquiry-summary-card" id="dscReceiptSummary"></div>
+          <div class="success-actions">
+            <button type="button" class="btn btn-glass" id="dscPrintBtn">Print Receipt</button>
+            <a id="dscWhatsappBtn" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+              Send Docs on WhatsApp
+            </a>
+            <button type="button" class="btn btn-employee-nav" id="dscResetBtn">New Application</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top: 0; padding-top: 0;">
+      <p class="copyright">&copy; 2024 Triveni DSC and eTender Services Private Limited. All rights reserved.</p>
+      <div class="legal-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#contact">Support: +91 9771054375</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+  <script src="dsc-registration.js"></script>
+</body>
+</html>
