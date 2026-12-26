@@ -417,6 +417,36 @@
     });
   }
 
+  // 10. Download Dropdown Menu
+  function initDownloadMenu() {
+    const wrap = document.getElementById("downloadMenuWrap");
+    const btn = document.getElementById("downloadMenuBtn");
+    const menu = document.getElementById("downloadDropdown");
+    if (!wrap || !btn || !menu) return;
+
+    const setOpen = (open) => {
+      menu.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+    };
+
+    btn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setOpen(menu.hidden);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!wrap.contains(event.target)) {
+        setOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initLogoAnimation();
     initMobileNav();
@@ -426,5 +456,6 @@
     initAuthModal();
     initLegalModal();
     initOmsPortals();
+    initDownloadMenu();
   });
 })();

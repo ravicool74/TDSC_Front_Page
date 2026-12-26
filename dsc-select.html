@@ -41,6 +41,43 @@
         <a href="index.html#home" class="nav-link">Home</a>
         <a href="index.html#services" class="nav-link">Services</a>
         <a href="index.html#contact" class="nav-link">Contact</a>
+        <div class="nav-dropdown" id="downloadMenuWrap">
+          <button
+            type="button"
+            class="nav-link nav-dropdown-toggle"
+            id="downloadMenuBtn"
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Download
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+          <div class="nav-dropdown-menu" id="downloadDropdown" hidden role="menu" aria-label="App Downloads">
+            <a
+              href="https://github.com/ravicool74/tdsc_hr_management/raw/f32a14df638629173052952d33e3f92996253d28/punch-app/public/TDSC_HRMS_APP.apk"
+              class="nav-dropdown-item"
+              role="menuitem"
+              download="TDSC_HRMS_APP.apk"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="dropdown-item-title">Download TDSC_HRMS_APP for Android</span>
+              <span class="dropdown-item-badge">APK</span>
+            </a>
+            <a
+              href="https://tdsc-punch-app-gx6l.onrender.com"
+              class="nav-dropdown-item"
+              role="menuitem"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="dropdown-item-title">Download TDSC_HRMS_APP for iPhone</span>
+              <span class="dropdown-item-badge dropdown-badge-ios">iOS</span>
+            </a>
+          </div>
+        </div>
         <button type="button" class="btn btn-employee-nav" data-oms-portal="Employee Login">
           Employee Login
         </button>
@@ -66,6 +103,22 @@
       <a href="index.html#home" class="mobile-nav-link">Home</a>
       <a href="index.html#services" class="mobile-nav-link">Services</a>
       <a href="index.html#contact" class="mobile-nav-link">Contact</a>
+      <div class="mobile-download-group">
+        <span class="mobile-download-label">Download</span>
+        <a
+          href="https://github.com/ravicool74/tdsc_hr_management/raw/f32a14df638629173052952d33e3f92996253d28/punch-app/public/TDSC_HRMS_APP.apk"
+          class="mobile-nav-link mobile-download-link"
+          download="TDSC_HRMS_APP.apk"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Download TDSC_HRMS_APP for Android</a>
+        <a
+          href="https://tdsc-punch-app-gx6l.onrender.com"
+          class="mobile-nav-link mobile-download-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Download TDSC_HRMS_APP for iPhone</a>
+      </div>
       <button type="button" class="btn btn-employee-nav mobile-employee-btn" data-oms-portal="Employee Login">
         Employee Login
       </button>
